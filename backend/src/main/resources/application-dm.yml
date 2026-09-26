@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DM_URL:jdbc:dm://47.121.201.79:5236}
+    username: ${DM_USERNAME:AI_MATCH}
+    password: "${DM_PASSWORD:Lzc065192@}"
+    driver-class-name: dm.jdbc.driver.DmDriver
+  sql:
+    init:
+      schema-locations: classpath:schema-dm.sql
+      mode: never
+      encoding: UTF-8
+      continue-on-error: true

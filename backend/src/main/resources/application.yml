@@ -1,0 +1,82 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ai-match-backend
+  profiles:
+    active: ${APP_PROFILE:dm}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  sql:
+    init:
+      mode: never
+      encoding: UTF-8
+      continue-on-error: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  upload-dir: ${UPLOAD_DIR:uploads}
+  scheduling:
+    pool-size: ${MATCH_SCHEDULER_POOL_SIZE:3}
+  matching:
+    graph-v2:
+      enabled: ${MATCH_GRAPH_V2_ENABLED:true}
+      initial-delay-ms: ${MATCH_GRAPH_V2_INITIAL_DELAY_MS:5000}
+      retry-delay-ms: ${MATCH_GRAPH_V2_RETRY_DELAY_MS:15000}
+      batch-size: ${MATCH_GRAPH_V2_BATCH_SIZE:20}
+      max-retries: ${MATCH_GRAPH_V2_MAX_RETRIES:3}
+    inference-queue:
+      enabled: ${MATCH_INFERENCE_QUEUE_ENABLED:true}
+      initial-delay-ms: ${MATCH_INFERENCE_QUEUE_INITIAL_DELAY_MS:5000}
+      poll-delay-ms: ${MATCH_INFERENCE_QUEUE_POLL_DELAY_MS:2000}
+      batch-size: ${MATCH_INFERENCE_QUEUE_BATCH_SIZE:2}
+      max-retries: ${MATCH_INFERENCE_QUEUE_MAX_RETRIES:4}
+      base-retry-seconds: ${MATCH_INFERENCE_QUEUE_BASE_RETRY_SECONDS:60}
+      max-retry-seconds: ${MATCH_INFERENCE_QUEUE_MAX_RETRY_SECONDS:900}
+      circuit-seconds: ${MATCH_INFERENCE_QUEUE_CIRCUIT_SECONDS:120}
+      stale-running-seconds: ${MATCH_INFERENCE_QUEUE_STALE_RUNNING_SECONDS:600}
+  cors:
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*,http://192.168.*.*:*,http://26.*.*.*:*}
+  jwt:
+    secret: ${JWT_SECRET:change-me-at-least-32-bytes-for-dev}
+    expires-in-seconds: ${JWT_EXPIRES_IN:21600}
+
+ai:
+  service-url: ${AI_SERVICE_URL:http://localhost:8000}
+  connect-timeout-seconds: ${AI_SERVICE_CONNECT_TIMEOUT_SECONDS:15}
+  timeout-seconds: ${AI_SERVICE_TIMEOUT_SECONDS:300}
+  models:
+    document-parse: ${QWEN_MODEL:qwen-plus}
+    match-explanation: ${QWEN_MODEL:qwen-plus}
+    rag: ${RAG_MODEL:qwen-plus}
+    embedding: ${EMBEDDING_MODEL:text-embedding-v4}
+
+graph:
+  neo4j:
+    uri: ${NEO4J_URI:bolt://47.121.201.79:7687}
+    username: ${NEO4J_USERNAME:neo4j}
+    password: "${NEO4J_PASSWORD:Lzc065192@}"
+
+aliyun:
+  oss:
+    endpoint: https://oss-cn-guangzhou.aliyuncs.com
+    bucketName: javaweb-tlias-liuzhicong
+    region: cn-guangzhou

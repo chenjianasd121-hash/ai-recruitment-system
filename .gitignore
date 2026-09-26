@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Build outputs
+**/dist/
+**/dist-ssr/
+backend/target/
+
+# Runtime data and exports
+backend/uploads/
+backend/data/
+backend/database-export/
+**/tmp/
+/uploads/
+/output/
+/测试数据/
+
+# Logs
+*.log
+*.err
+
+# Local env and IDE files
+.env
+**/.env
+*.local
+*.iml
+.idea/
+.vscode/
+**/.trae/
+**/.claude/
+/.agents/
+/.codex-temp/
+/.codex-tmp/
+
+# Generated review and delivery artifacts
+/_docx_qa*/
+/ai-match-install-package-*/
+*.zip
+
+# Compiled artifacts
+*.class
+
+# Private credentials and local databases
+*.pem
+*.p12
+*.pfx
+*.jks
+*.key
+id_rsa*
+id_ed25519*
+*.db
+*.sqlite*
