@@ -29,7 +29,7 @@ TalentGraph 面向求职者、招聘企业和平台管理员，覆盖从简历�
 
 ## 本地开发
 
-以下命令使用 PowerShell，从仓库根目录打开三个终端分别执行。准备 JDK 17、Maven、Python 3.10 或以上、Node.js 和 npm。后端的 [Maven 配置](backend/pom.xml) 使用本地达梦 JDBC 驱动。即使选择 H2 演示数据库，Maven 构建也需要能读取 `DmJdbcDriver11.jar`，请把示例路径替换为本机路径。
+以下命令使用 PowerShell，从仓库根目录打开三个终端分别执行。准备 JDK 17、Maven、Python 3.10 或以上、Node.js 20 和 npm。后端的 [Maven 配置](backend/pom.xml) 使用本地达梦 JDBC 驱动。即使选择 H2 演示数据库，Maven 构建也需要能读取 `DmJdbcDriver11.jar`，请把示例路径替换为本机路径。本地 H2 验证使用了 `DmJdbcDriver11` 8.1.4.6。
 
 ### 1. 启动 AI 服务
 
@@ -46,12 +46,13 @@ python -m venv .venv
 
 ### 2. 启动 Java 后端
 
-[`demo` 配置](backend/src/main/resources/application-demo.yml) 使用本地文件型 H2。首次启动需要启用 SQL 初始化以创建基础表。
+[`demo` 配置](backend/src/main/resources/application-demo.yml) 使用本地文件型 H2。首次启动需要启用 SQL 初始化以创建基础表。当前版本运行 H2 时，兼容迁移可能记录 `IDENTITY(1,1)` 语法警告。可以先用注册和登录接口验证演示库是否已初始化。
 
 ```powershell
 cd backend
 $env:APP_PROFILE = "demo"
 $env:SPRING_SQL_INIT_MODE = "always"
+$env:JWT_SECRET = "replace-with-your-own-long-local-secret"
 $env:AI_SERVICE_URL = "http://127.0.0.1:8000"
 $env:NEO4J_URI = "bolt://127.0.0.1:7687"
 mvn "-Ddm.jdbc.driver.path=C:/path/to/DmJdbcDriver11.jar" spring-boot:run
@@ -74,3 +75,7 @@ npm run dev
 - 前端在 `frontend-new/` 运行 `npm run typecheck` 或 `npm run build`。
 - 后端在 `backend/` 运行 `mvn "-Ddm.jdbc.driver.path=C:/path/to/DmJdbcDriver11.jar" "-Dtest=MatchingEngineV2Test,MatchingFacadeTest" test`，检查匹配引擎和调用接口。仓库也包含需要外部服务的 [达梦和 Neo4j 集成测试](backend/src/test/java/com/example/aimatch/config/)。
 - 业务联调可以从创建测试简历和测试岗位开始。确认岗位要求后检查推荐详情，随后走一遍投递、企业处理及状态回显。
+
+### 本地验证结果
+
+在 Windows、JDK 17、Python 3.10 和 Node.js 20 下，前端类型检查、生产构建和开发服务器首页请求均通过。H2 后端的注册和登录接口返回 HTTP 200，AI 服务的 `/health` 返回 HTTP 200，并通过了 PDF 与 DOCX 正文提取检查。`MatchingEngineV2Test` 和 `MatchingFacadeTest` 共 8 项测试全部通过。通义千问真实调用、达梦和 Neo4j 集成需要各自的服务配置，本次验证覆盖本地演示环境。
